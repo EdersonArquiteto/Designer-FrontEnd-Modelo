@@ -1,0 +1,178 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Duas colunas: formulário (esquerda) | ilustração (direita) */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ========== COLUNA ESQUERDA – Formulário ========== */
+.login-left {
+  flex: 0 0 42%;
+  max-width: 42%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 56px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+.logo-section {
+  margin-bottom: 40px;
+  text-align: center;
+
+  .logo {
+    max-height: auto;
+    width: 440px;
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+.welcome-text {
+  font-size: 0.95rem;
+  color: #333;
+  margin: 0 0 32px;
+  text-align: center;
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field-full,
+.login-form .mat-mdc-form-field {
+  width: 100%;
+}
+
+/* Campos com borda fina e leve, estilo da imagem */
+.login-form .mat-mdc-text-field-wrapper {
+  background-color: #fff;
+}
+
+.login-form .mdc-notched-outline .mdc-notched-outline__leading,
+.login-form .mdc-notched-outline .mdc-notched-outline__notch,
+.login-form .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: #ddd;
+}
+
+.login-form .mat-mdc-form-field:hover .mdc-notched-outline .mdc-notched-outline__leading, .login-form .mat-mdc-form-field:hover .mdc-notched-outline .mdc-notched-outline__notch, .login-form .mat-mdc-form-field:hover .mdc-notched-outline .mdc-notched-outline__trailing,
+.login-form .mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__leading, .login-form .mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__notch, .login-form .mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: #999;
+}
+
+/* Botão Entrar – cinza escuro, cantos levemente arredondados */
+.btn-entrar {
+  margin-top: 4px;
+  width: 100%;
+  height: 48px;
+  border-radius: 6px;
+  background-color: #5c6a77 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: 0;
+  border: none;
+}
+
+.btn-entrar:hover {
+  background-color: #4d5a66 !important;
+}
+
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 360px;
+  font-size: 0.875rem;
+}
+
+.login-links .link {
+  color: #1976d2;
+  text-decoration: none;
+}
+
+.login-links .link:hover {
+  text-decoration: underline;
+}
+
+/* ========== COLUNA DIREITA – Ilustração ========== */
+.login-right {
+  flex: 1 1 58%;
+  position: relative;
+  overflow: hidden;
+  background-color: #f0f4f8;
+}
+
+.illustration {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.terms-link {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8rem;
+  color: #555;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.terms-link mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* ========== Responsivo ========== */
+@media (max-width: 900px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-left {
+    flex: none;
+    max-width: 100%;
+    min-height: auto;
+    padding: 40px 24px 48px;
+  }
+
+  .login-right {
+    flex: none;
+    min-height: 280px;
+  }
+
+  .illustration {
+    min-height: 280px;
+  }
+
+  .terms-link {
+    right: 12px;
+    bottom: 12px;
+  }
+}

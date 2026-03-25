@@ -1,0 +1,129 @@
+<div class="login-container">
+  <div class="login-left">
+    <div class="logo-section">
+      <a [href]="websiteUrl" target="_blank" rel="noopener noreferrer">
+        <img [src]="logoUrl" alt="Logo" class="logo" />
+      </a>
+    </div>
+
+    @if (!exibeConfirmacao) {
+      <p class="welcome-text">
+        Informe seus dados para recuperação da senha.
+      </p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+        <mat-form-field appearance="outline" class="field-full">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            formControlName="Login"
+            placeholder="Digite seu email"
+          />
+          @if (form.get('Login')?.invalid && form.get('Login')?.touched) {
+            <mat-error>Informe um email válido.</mat-error>
+          }
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          class="btn-entrar"
+          type="submit"
+          [disabled]="loading"
+        >
+          {{ loading ? 'Enviando...' : 'Recuperar senha' }}
+        </button>
+      </form>
+
+      <div class="login-links">
+        <a routerLink="/auth/login" class="link">Quer acessar? Clique aqui</a>
+      </div>
+    } @else {
+      <p class="welcome-text">
+        Informe o código enviado em seu email e defina sua nova senha.
+      </p>
+
+      <form [formGroup]="codigoForm" (ngSubmit)="recuperacaoSubmit()" class="login-form">
+        <h4 class="codigo-title">Digite o código enviado por e-mail</h4>
+
+        <div class="codigo-inputs">
+          @for (ctrl of codigoControls; track ctrl; let i = $index) {
+            <input
+              type="text"
+              inputmode="numeric"
+              class="codigo-input"
+              maxlength="1"
+              [formControlName]="ctrl"
+              (input)="onDigitInput($event, i)"
+            />
+          }
+        </div>
+
+        @if (codigoInvalido()) {
+          <p class="text-danger">Preencha todos os dígitos corretamente.</p>
+        }
+
+        <mat-form-field appearance="outline" class="field-full">
+          <mat-label>Nova Senha</mat-label>
+          <input
+            matInput
+            [type]="mostrarNovaSenha ? 'text' : 'password'"
+            formControlName="NovaSenha"
+            placeholder="Digite sua nova senha"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="toggleNovaSenha()"
+            tabindex="-1"
+          >
+            <mat-icon>{{ mostrarNovaSenha ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (senhaInvalida) {
+            <mat-error>A senha deve ter 8 a 15 caracteres, com maiúscula, minúscula e caractere especial (@!#$%).</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="field-full">
+          <mat-label>Confirmar Nova Senha</mat-label>
+          <input
+            matInput
+            [type]="mostrarConfirmarSenha ? 'text' : 'password'"
+            formControlName="ConfirmarSenha"
+            placeholder="Confirme sua nova senha"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="toggleConfirmarSenha()"
+            tabindex="-1"
+          >
+            <mat-icon>{{ mostrarConfirmarSenha ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (senhaDiferente) {
+            <mat-error>As senhas não coincidem.</mat-error>
+          }
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          class="btn-entrar"
+          type="submit"
+          [disabled]="codigoForm.invalid"
+        >
+          Confirmar Código
+        </button>
+      </form>
+    }
+  </div>
+
+  <div class="login-right">
+    <img [src]="illustrationUrl" alt="Ilustração" class="illustration" />
+    <div class="terms-link">
+      <mat-icon>description</mat-icon>
+      <span>Termos e condições de uso da plataforma</span>
+    </div>
+  </div>
+</div>

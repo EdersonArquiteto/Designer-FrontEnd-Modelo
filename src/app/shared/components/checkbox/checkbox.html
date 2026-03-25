@@ -1,0 +1,15 @@
+<div class="field-container">
+      @if (useToggle()) {
+        <mat-slide-toggle [checked]="value()" 
+                         [disabled]="disabled()"
+                         (change)="handleValueChange($event.checked)">
+          {{ label() }}
+        </mat-slide-toggle>
+      } @else {
+        <mat-checkbox [checked]="value()" 
+                      [disabled]="disabled()"
+                      (change)="handleValueChange($event.checked)">
+          {{ label() }}
+        </mat-checkbox>
+      }
+    </div>

@@ -1,0 +1,10 @@
+<mat-form-field appearance="outline" class="w-full">
+      <mat-label>{{ label() }}</mat-label>
+      <input matInput [matDatepicker]="picker" 
+             [value]="value()"
+             [disabled]="disabled()"
+             (dateChange)="onDateChange($event.value)"
+             readonly>
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>

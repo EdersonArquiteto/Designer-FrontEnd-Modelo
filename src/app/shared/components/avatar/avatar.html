@@ -1,0 +1,16 @@
+<div class="avatar-container" 
+         [style.width.px]="size()" 
+         [style.height.px]="size()"
+         [style.font-size.px]="size() / 2.5"
+         (click)="clicked.emit($event)">
+      
+      @if (src() && !imageError()) {
+        <img [src]="src()" 
+             [alt]="name()" 
+             (error)="handleImageError()" />
+      } @else {
+        <div class="initials-placeholder">
+          {{ initials() }}
+        </div>
+      }
+    </div>

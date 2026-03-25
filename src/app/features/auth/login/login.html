@@ -1,0 +1,58 @@
+<div class="login-container">
+  <div class="login-left">
+    <div class="logo-section">
+      <a [href]="websiteUrl" target="_blank" rel="noopener noreferrer">
+        <img [src]="logoUrl" alt="Logo" class="logo" />
+      </a>
+    </div>
+
+    <p class="welcome-text">
+      Bem-vindo(a)! Para prosseguir, informe suas credenciais de acesso.
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Email</mat-label>
+        <input
+          matInput
+          type="email"
+          formControlName="Login"
+          placeholder="Digite seu email"
+        />
+        @if (form.get('Login')?.invalid && form.get('Login')?.touched) {
+          <mat-error>Informe um email válido.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Senha</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="Senha"
+          placeholder="Digite sua senha"
+        />
+        @if (form.get('Senha')?.invalid && form.get('Senha')?.touched) {
+          <mat-error>A senha deve ter entre 8 e 15 caracteres, com maiúscula, minúscula e caractere especial.</mat-error>
+        }
+      </mat-form-field>
+
+      <button mat-raised-button class="btn-entrar" type="submit">
+        Entrar
+      </button>
+    </form>
+
+    <div class="login-links">
+      <a routerLink="/auth/esqueci-senha" class="link">Esqueci minha senha</a>
+      <a routerLink="/auth/primeiro-acesso" class="link">Primeiro acesso</a>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <img [src]="illustrationUrl" alt="Ilustração" class="illustration" />
+    <div class="terms-link">
+      <mat-icon>description</mat-icon>
+      <span>Termos e condições de uso da plataforma</span>
+    </div>
+  </div>
+</div>

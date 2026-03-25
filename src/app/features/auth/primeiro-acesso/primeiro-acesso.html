@@ -1,0 +1,142 @@
+<div class="login-container">
+  <div class="login-left">
+    <div class="logo-section">
+      <a [href]="websiteUrl" target="_blank" rel="noopener noreferrer">
+        <img [src]="logoUrl" alt="Logo" class="logo" />
+      </a>
+    </div>
+
+    @if (!exibeConfirmacao) {
+      <p class="welcome-text">
+        Cadastre seu primeiro acesso para continuar.
+      </p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+        <mat-form-field appearance="outline" class="field-full">
+          <mat-label>Nome</mat-label>
+          <input
+            matInput
+            type="text"
+            formControlName="Name"
+            placeholder="Digite seu nome completo"
+          />
+          @if (form.get('Name')?.invalid && form.get('Name')?.touched) {
+            <mat-error>Nome é obrigatório.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="field-full">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            formControlName="Email"
+            placeholder="Digite seu email"
+          />
+          @if (form.get('Email')?.invalid && form.get('Email')?.touched) {
+            <mat-error>Informe um email válido.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="field-full">
+          <mat-label>Senha</mat-label>
+          <input
+            matInput
+            [type]="mostrarSenha ? 'text' : 'password'"
+            formControlName="Senha"
+            placeholder="Digite sua senha (8 a 15 caracteres)"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="toggleSenha()"
+            tabindex="-1"
+          >
+            <mat-icon>{{ mostrarSenha ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.get('Senha')?.invalid && form.get('Senha')?.touched) {
+            <mat-error>Senha: 8 a 15 caracteres, maiúscula, minúscula e caractere especial (@!#$%).</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="field-full">
+          <mat-label>Confirme a senha</mat-label>
+          <input
+            matInput
+            [type]="mostrarSenhaConfirmacao ? 'text' : 'password'"
+            formControlName="SenhaConfirmacao"
+            placeholder="Confirme sua senha"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="toggleSenhaConfirmacao()"
+            tabindex="-1"
+          >
+            <mat-icon>{{ mostrarSenhaConfirmacao ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (senhasDiferentes) {
+            <mat-error>As senhas não coincidem.</mat-error>
+          }
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          class="btn-entrar"
+          type="submit"
+          [disabled]="loading || form.invalid"
+        >
+          {{ loading ? 'Enviando...' : 'Cadastrar' }}
+        </button>
+      </form>
+
+      <div class="login-links">
+        <a routerLink="/auth/login" class="link">Já é cadastrado? Clique aqui</a>
+      </div>
+    } @else {
+      <p class="welcome-text">
+        Informe o código enviado em seu email para ativar sua conta.
+      </p>
+
+      <form [formGroup]="codigoForm" (ngSubmit)="validacaoSubmit()" class="login-form">
+        <h4 class="codigo-title">Digite o código enviado por e-mail</h4>
+
+        <div class="codigo-inputs">
+          @for (ctrl of codigoControls; track ctrl; let i = $index) {
+            <input
+              type="text"
+              inputmode="numeric"
+              class="codigo-input"
+              maxlength="1"
+              [formControlName]="ctrl"
+              (input)="onDigitInput($event, i)"
+            />
+          }
+        </div>
+
+        @if (codigoForm.invalid && (codigoForm.touched || codigoForm.dirty)) {
+          <p class="text-danger">Preencha todos os dígitos corretamente.</p>
+        }
+
+        <button
+          mat-raised-button
+          class="btn-entrar"
+          type="submit"
+          [disabled]="codigoForm.invalid"
+        >
+          Confirmar Código
+        </button>
+      </form>
+    }
+  </div>
+
+  <div class="login-right">
+    <img [src]="illustrationUrl" alt="Ilustração" class="illustration" />
+    <div class="terms-link">
+      <mat-icon>description</mat-icon>
+      <span>Termos e condições de uso da plataforma</span>
+    </div>
+  </div>
+</div>

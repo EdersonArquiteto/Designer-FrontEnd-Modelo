@@ -1,0 +1,14 @@
+.avatar-container {
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--mat-sys-primary-container);
+      color: var(--mat-sys-on-primary-container);
+      cursor: pointer;
+      user-select: none;
+      border: 2px solid var(--mat-sys-outline-variant);
+    }
+    img { width: 100%; height: 100%; object-fit: cover; }
+    .initials-placeholder { font-weight: 600; text-transform: uppercase; }

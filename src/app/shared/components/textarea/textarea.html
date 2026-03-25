@@ -1,0 +1,10 @@
+<mat-form-field appearance="outline" class="w-full">
+      <mat-label>{{ label() }}</mat-label>
+      <textarea matInput 
+                [rows]="rows()"
+                [placeholder]="placeholder()"
+                [value]="value()"
+                [disabled]="disabled()"
+                (input)="handleValueChange($any($event.target).value)"
+                (blur)="onTouched()"></textarea>
+    </mat-form-field>

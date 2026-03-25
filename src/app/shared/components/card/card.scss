@@ -1,0 +1,20 @@
+.custom-card {
+  margin-bottom: 1rem;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none;
+
+  &::before,
+  &::after {
+    display: none;
+  }
+}
+
+::ng-deep .custom-card.mat-mdc-card {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.header-actions {
+  margin-left: auto;
+}

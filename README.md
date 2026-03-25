@@ -1,59 +1,158 @@
-# DsEnterprise
+# DS Enterprise — Designer Front-End Model
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.3.
+A production-oriented **Angular** application template focused on **authentication**, **role-based access**, and **reusable UI**. It is structured for scalability: clear separation between core infrastructure, feature modules, and shared building blocks.
 
-## Development server
+---
 
-To start a local development server, run:
+## Overview
 
-```bash
-ng serve
+This project delivers a modern SPA with **server-side rendering (SSR)** for better first paint and SEO-friendly hosting patterns, while keeping a familiar developer experience (CLI, strict TypeScript, lazy-loaded routes).
+
+**Highlights**
+
+- **Standalone components** end-to-end (no NgModules in app code).
+- **Lazy-loaded routes** for auth and feature areas to reduce initial bundle size.
+- **Centralized HTTP** with interceptors for API base URL, bearer tokens, and error handling.
+- **Client state** with **NgRx Signals** (`@ngrx/signals`) for authentication and user listing flows.
+- **Angular Material** for accessible, consistent UI primitives.
+- **Environment-based configuration** for API URLs, branding assets, and company metadata.
+
+---
+
+## Tech Stack
+
+| Area | Technology |
+|------|------------|
+| Framework | [Angular](https://angular.dev/) 20.x |
+| Language | TypeScript 5.9 (strict mode) |
+| UI | Angular Material 20, Angular CDK |
+| HTTP | `@angular/common/http` with functional interceptors |
+| State | `@ngrx/signals` (signal stores) |
+| Styling | SCSS, global theming in `src/styles.scss` |
+| SSR | `@angular/ssr` + Express (`src/server.ts`) |
+| Runtime (SSR) | Node.js + Express 5 |
+
+---
+
+## Project Structure
+
+```
+src/app/
+├── core/           # Cross-cutting: auth, guards, interceptors, shell layout, stores, models
+├── features/       # Domain features: auth, dashboard, users (lazy-loaded)
+└── shared/         # Reusable UI and form primitives
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **`core`**: services (`AuthService`, UI helpers), `authGuard`, HTTP interceptors, `Shell` layout, `AuthStore`, and domain models.
+- **`features`**: route-level components and page logic (login, password recovery, first access, dashboard, user management).
+- **`shared`**: design-system style components consumed by multiple features.
 
-## Code scaffolding
+Static assets (logos, illustrations) live under `public/` and are referenced from environment configuration.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
+
+## Features
+
+- **Authentication**: login; password recovery flow with multi-step UI; first access / activation with numeric code inputs.
+- **Protected shell**: main layout with navigation; routes guarded by `authGuard` (redirect to login with `returnUrl`).
+- **Authorization**: role metadata on routes and structural directive `*hasRole` for template-level checks.
+- **User management**: list with pagination-oriented store, filters, and forms (admin-oriented route).
+- **Dashboard**: lightweight placeholder area for authenticated users.
+- **Theming**: light/dark toggle in shell (UI preferences persisted where applicable).
+
+---
+
+## Component Reuse & Design System
+
+The **`shared`** layer is the primary reuse surface. Components are **standalone** and intended to compose feature screens without duplicating markup or behavior.
+
+| Component | Role |
+|-----------|------|
+| **Button, Card, Avatar** | Layout and actions |
+| **Input, Textarea, Select, Checkbox, Radio, Datepicker** | Form controls built on a shared **`ControlValueAccessor` base** (`shared/base/base-value-accessor.ts`) for consistent value propagation with reactive forms |
+| **Data table** | Tabular presentation with configurable columns |
+| **Accordion, Confirm dialog** | Disclosure and modal confirmation patterns |
+
+**How reuse is enforced**
+
+- **Single abstraction for form controls**: custom inputs extend the same base class so features only wire validators and labels, not low-level DOM sync.
+- **Consistent API**: components expose inputs/outputs in a predictable way and are imported where needed (tree-shakable standalone imports).
+- **Feature isolation**: screens in `features/*` compose `shared` components; cross-cutting concerns stay in `core`.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** (LTS recommended)
+- **npm** (bundled with Node)
+
+### Install
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Development server
 
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+Then open `http://localhost:4200/`. The app uses the development environment (`environment.development.ts`) when served with the default dev configuration.
 
-To build the project run:
+### Production build
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Output is written to `dist/ds-enterprise/`.
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Run SSR server (after build)
 
 ```bash
-ng test
+npm run serve:ssr:ds-enterprise
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### Unit tests
 
 ```bash
-ng e2e
+npm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+## Configuration
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+API and branding endpoints are defined in:
+
+- `src/environments/environment.ts` — production defaults
+- `src/environments/environment.development.ts` — local development overrides
+
+Adjust `apiUrl`, `authApiUrl`, and `assets` paths to match your backend and CDN.
+
+---
+
+## Scripts (from `package.json`)
+
+| Script | Description |
+|--------|-------------|
+| `npm start` | `ng serve` — dev server |
+| `npm run build` | Production build |
+| `npm run watch` | Build with watch + development config |
+| `npm test` | Karma + Jasmine unit tests |
+| `npm run serve:ssr:ds-enterprise` | Serve SSR bundle from `dist` |
+
+---
+
+## Repository
+
+This template is published as **[Designer-FrontEnd-Modelo](https://github.com/EdersonArquiteto/Designer-FrontEnd-Modelo)** on GitHub.
+
+---
+
+## License
+
+This project is **private** (`"private": true` in `package.json`). Use and distribution are subject to your organization’s policies.

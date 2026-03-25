@@ -1,0 +1,13 @@
+<button mat-raised-button 
+            [color]="color()" 
+            [disabled]="disabled() || loading()"
+            (click)="clicked.emit($event)">
+      
+      @if (loading()) {
+        <mat-spinner diameter="20" style="margin-right: 8px;"></mat-spinner>
+      } @else if (icon()) {
+        <mat-icon>{{ icon() }}</mat-icon>
+      }
+
+      <span><ng-content></ng-content></span>
+    </button>

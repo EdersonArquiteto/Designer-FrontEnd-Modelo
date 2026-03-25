@@ -1,0 +1,57 @@
+<div class="shell-container" [class.collapsed]="isCollapsed()">
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav
+      mode="side"
+      [opened]="true"
+      class="sidenav"
+      [class.collapsed]="isCollapsed()"
+    >
+      <div class="sidenav-content">
+        <div>
+          <div class="logo-area">
+            <img [src]="logoUrl" alt="Logo DS Enterprise" class="logo-img" />
+          </div>
+
+          <mat-nav-list>
+            <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link">
+              <mat-icon matListItemIcon>dashboard</mat-icon>
+              @if (!isCollapsed()) { <span>Dashboard</span> }
+            </a>
+
+            <a mat-list-item routerLink="/users" routerLinkActive="active-link">
+              <mat-icon matListItemIcon>group</mat-icon>
+              @if (!isCollapsed()) { <span>Usuários</span> }
+            </a>
+          </mat-nav-list>
+        </div>
+
+        <div class="sidenav-footer">
+          <a mat-list-item (click)="logout()" class="logout-item">
+            <mat-icon matListItemIcon>logout</mat-icon>
+            @if (!isCollapsed()) { <span>Sair</span> }
+          </a>
+        </div>
+      </div>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content">
+      <mat-toolbar color="primary" class="navbar">
+        <button mat-icon-button (click)="toggleSidebar()">
+          <mat-icon>menu</mat-icon>
+        </button>
+
+        <span class="welcome-text" [class.dark-mode]="uiService.darkMode()">Seja bem-vindo(a), {{ authStore.user()?.name || 'usuário' }}.</span>
+
+        <span class="spacer"></span>
+
+        <button mat-icon-button (click)="toggleTheme()" [attr.aria-label]="uiService.darkMode() ? 'Ativar modo claro' : 'Ativar modo escuro'">
+          <mat-icon>{{ uiService.darkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        </button>
+      </mat-toolbar>
+
+      <div class="page-wrapper">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

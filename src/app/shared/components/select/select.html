@@ -1,0 +1,15 @@
+<mat-form-field appearance="outline" class="w-full">
+      <mat-label>{{ label() }}</mat-label>
+      <mat-select [value]="value()" 
+                  [disabled]="disabled()"
+                  (selectionChange)="handleValueChange($event.value)"
+                  (blur)="onTouched()">
+        @for (option of options(); track option.value) {
+          <mat-option [value]="option.value">{{ option.label }}</mat-option>
+        }
+      </mat-select>
+      
+      @if (control.invalid && control.touched) {
+        <mat-error>Campo obrigatório</mat-error>
+      }
+    </mat-form-field>

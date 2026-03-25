@@ -1,0 +1,43 @@
+<div class="table-container">
+  <div class="filter-header">
+    <div class="search-box">
+      <app-input label="Buscar"
+                 placeholder="Ex: Nome, e-mail..."
+                 (valueChange)="onSearch($event)">
+      </app-input>
+    </div>
+
+    @if (showDateFilter()) {
+      <div class="date-range">
+        <app-datepicker label="De" (dateChange)="onStartDateChange($event)"></app-datepicker>
+        <app-datepicker label="Até" (dateChange)="onEndDateChange($event)"></app-datepicker>
+      </div>
+    }
+
+    <div class="spacer"></div>
+
+    <ng-content select="[table-actions]"></ng-content>
+  </div>
+
+  <div class="table-content">
+    @if (loading()) {
+      <div class="loading-shade">
+        <mat-spinner diameter="50"></mat-spinner>
+      </div>
+    }
+    <ng-content></ng-content>
+  </div>
+
+  @if (serverSide()) {
+    <mat-paginator [length]="totalCount()"
+                   [pageIndex]="pageIndex()"
+                   [pageSize]="pageSize()"
+                   [pageSizeOptions]="pageSizeOptions()"
+                   showFirstLastButtons
+                   aria-label="Selecionar página"
+                   (page)="onPageEvent($event)">
+    </mat-paginator>
+  } @else {
+    <ng-content select="[paginator]"></ng-content>
+  }
+</div>

@@ -1,0 +1,12 @@
+<div class="radio-group">
+      <label class="group-label">{{ label() }}</label>
+      <mat-radio-group [value]="value()" 
+                       (change)="handleValueChange($event.value)"
+                       [disabled]="disabled()">
+        @for (option of options(); track option.value) {
+          <mat-radio-button [value]="option.value">
+            {{ option.label }}
+          </mat-radio-button>
+        }
+      </mat-radio-group>
+    </div>
